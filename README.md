@@ -1,6 +1,6 @@
 # RecRec
 
-[Website](https://recrec.rowansavage.com/) · [User guide](docs/guide.md) · [Google Drive setup](docs/google-drive.md) · [Report a bug](https://github.com/ro-savage/RecRec/issues)
+**[Download RecRec for Mac (.dmg)](https://github.com/ro-savage/RecRec/releases/latest/download/RecRec-arm64.dmg)** · [Website](https://recrec.rowansavage.com/) · [User guide](docs/guide.md) · [Report a bug](https://github.com/ro-savage/RecRec/issues)
 
 RecRec is a free, open-source screen recorder and video editor for macOS. Record a demo, stitch together a few takes, fix a line of narration and share the result. Recording, editing, transcription and export run on your Mac without an account or subscription.
 
@@ -8,11 +8,19 @@ Your screen, webcam, microphone and system audio are saved separately. If your w
 
 ![A frame from the Night Drive sample export showing a music sequencer, a rectangular presenter overlay and a caption](docs/night-drive.jpg)
 
-*Night Drive is a 16-second sample project included when you build RecRec. Open **Try sample** to edit it without turning on your camera or microphone.*
+*Night Drive is an editable 16-second demo. Choose **Try sample** to explore the editor without turning on your camera or microphone.*
 
-## Get started
+## Install on a Mac
 
-**RecRec is currently distributed as source.** To build it you’ll need a Mac with Xcode, Swift 6.3 or newer, the macOS 26 SDK or newer and [Homebrew](https://brew.sh/). The resulting app runs on macOS 15 or later.
+1. Download the [disk image](https://github.com/ro-savage/RecRec/releases/latest/download/RecRec-arm64.dmg) for **Apple silicon** (M-series Macs) running **macOS 15 or later**. [Release notes and SHA-256 checksum](https://github.com/ro-savage/RecRec/releases/latest) are available on GitHub.
+2. Open the DMG, drag **RecRec** into **Applications**, then eject the disk image. The sample project and command-line editor are inside the app.
+3. For video export, Google Drive uploads and Whisper transcription, install [Homebrew](https://brew.sh/) and run `brew install ffmpeg` in Terminal. You can record and edit without FFmpeg.
+
+**This is an early preview.** The app is ad hoc signed and hasn’t been notarized by Apple. macOS may block it. Read [Apple’s guidance on downloaded apps](https://support.apple.com/en-us/102445) before deciding whether to open it. You can also build it from source.
+
+## Build from source
+
+Use Xcode with Swift 6.3 or newer, the macOS 26 SDK or newer and [Homebrew](https://brew.sh/).
 
 ```sh
 git clone https://github.com/ro-savage/RecRec.git
@@ -23,8 +31,6 @@ open dist/RecRec.app
 ```
 
 The first build downloads dependencies and builds the speech runtimes. Speech models are optional downloads. Keep the generated `Sample` folder beside `RecRec.app` for the demo. You’ll also find a command-line editor in `dist/recrec-cli`.
-
-If someone gave you a built copy, install FFmpeg on your Mac for export and uploads, then open RecRec. Local builds use ad hoc signing by default and are not notarized.
 
 ## Make your first recording
 
@@ -47,7 +53,7 @@ RecRec transcribes saved audio after you stop recording. Choose a language and m
 
 ## Share a link with Google Drive
 
-Google Drive is optional. Open **Project → Google Drive…** to connect your account and choose a folder. Builds from this repository require [one-time OAuth setup](docs/google-drive.md#configure-a-source-build). A team can ship a configured build so each person simply signs in.
+Google Drive is optional. Open **Project → Google Drive…** to connect your account and choose a folder. The public DMG and source builds require [one-time OAuth setup](docs/google-drive.md#configure-a-source-build). A team can [package a configured build](docs/google-drive.md#build-for-a-team-or-friends) so each person simply signs in.
 
 **After setup, Upload immediately shares a new 1080p MP4 of your full edit with anyone who has the link.** Visible captions are included. RecRec checks viewer access before offering **Copy link**. The folder’s existing permissions still apply. Your individual tracks and project files stay local.
 
@@ -56,6 +62,8 @@ Google Drive is optional. Open **Project → Google Drive…** to connect your a
 Projects autosave under `~/Movies/RecRec`. Each folder contains the original media and a readable `project.json` edit list. **Project → Show files in Finder** opens the folder. Share the exported video if you want to keep trimmed footage or muted tracks private.
 
 You can [edit the project with a script or a file-capable AI assistant](docs/guide.md#edit-with-a-local-agent-or-script). The [project format](Resources/EDITING.md) and CLI work without an API key. Check the privacy settings of any external tool you give access to your files.
+
+The installed CLI lives at `/Applications/RecRec.app/Contents/MacOS/recrec-cli`. From a source checkout, try the following commands after building.
 
 ```sh
 ./dist/recrec-cli inspect dist/Sample

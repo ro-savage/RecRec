@@ -19,6 +19,10 @@ enum Mode { case setup, edit, recording, dubbing }
     @Published var driveSheet: DriveAction?
     @Published var exportProgress: Double?
     var sample: URL? {
+        if let bundled = Bundle.main.url(forResource: "Sample", withExtension: nil),
+           FileManager.default.isReadableFile(atPath: bundled.appendingPathComponent(Project.fileName).path) {
+            return bundled
+        }
         let url = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent("Sample", isDirectory: true)
         return FileManager.default.isReadableFile(atPath: url.appendingPathComponent(Project.fileName).path) ? url : nil
     }

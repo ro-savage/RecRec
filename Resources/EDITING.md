@@ -4,7 +4,7 @@ All edits are in `project.json`. The media beside it contains unedited recording
 
 1. Close the project or coordinate with its owner. Make a copy of the manifest before editing. Preserve every media file.
 2. Edit the JSON in place. For a new segment, copy a clip, give the copy a new UUID, and set both clips' trim points. The order of `clips` is playback order.
-3. Run `recrec-cli validate .` from the project folder, then `recrec-cli render . preview.mp4 --height 720 --quality compact`. Use a new output name. The CLI lives next to RecRec.app. The app loads external changes with **Project → Reload from disk**.
+3. Run `recrec-cli validate .` from the project folder, then `recrec-cli render . preview.mp4 --height 720 --quality compact`. Use a new output name. The downloaded app includes the CLI at `/Applications/RecRec.app/Contents/MacOS/recrec-cli`. Source builds also provide `dist/recrec-cli`. The app loads external changes with **Project → Reload from disk**.
 
 ## Format v1
 

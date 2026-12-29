@@ -34,7 +34,10 @@ import RecCore
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             try Project(title: args.count == 3 ? args[2] : dir.lastPathComponent).save(in: dir)
             if let binary = Bundle.main.executableURL {
-                let guide = binary.deletingLastPathComponent().appendingPathComponent("EDITING.md")
+                let folder = binary.deletingLastPathComponent()
+                let guide = folder.lastPathComponent == "MacOS"
+                    ? folder.deletingLastPathComponent().appendingPathComponent("Resources/EDITING.md")
+                    : folder.appendingPathComponent("EDITING.md")
                 try? FileManager.default.copyItem(at: guide, to: dir.appendingPathComponent("EDITING.md"))
             }
             print(dir.path)

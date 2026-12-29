@@ -51,7 +51,7 @@ For compact sharing, start with MP4, 1080p and Balanced. Compact reduces file si
 
 ## Edit with a local agent or script
 
-Give a file-capable agent access to the project folder and `dist/recrec-cli`. RecRec doesn't need provider credentials. The agent's own app determines how it accesses local files and what the user's plan includes. A chat interface without file or terminal access cannot directly change the folder. There is no separate MCP server to run.
+Give a file-capable agent access to the project folder and `/Applications/RecRec.app/Contents/MacOS/recrec-cli` or the source build’s `dist/recrec-cli`. RecRec doesn't need provider credentials. The agent's own app determines how it accesses local files and what the user's plan includes. A chat interface without file or terminal access cannot directly change the folder. There is no separate MCP server to run.
 
 An example request for a local agent follows.
 

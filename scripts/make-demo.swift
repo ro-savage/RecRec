@@ -252,6 +252,7 @@ private enum Tutorial {
     }
 
     static func voice(_ take: Int) throws -> String? {
+        guard ProcessInfo.processInfo.environment["RECREC_DEMO_NO_VOICE"] != "1" else { return nil }
         var inputs: [String] = []
         for (i, line) in lines[take].enumerated() {
             let path = folder.deletingLastPathComponent().appendingPathComponent("line-\(take)-\(i).aiff")
@@ -281,7 +282,7 @@ private enum Tutorial {
             if let narration = try voice(take) {
                 audio.append(AudioTrack(file: narration, name: "Narration"))
             } else {
-                print("Samantha voice unavailable. Keeping the music and captions.")
+                print("Using the instrumental demo with captions.")
             }
             audio.append(AudioTrack(file: try synth(take, melody: false), name: "Rhythm", volume: 0.45))
             audio.append(AudioTrack(file: try synth(take, melody: true), name: "Keys", volume: 0.55))

@@ -46,6 +46,8 @@ tar -xzf "$cache/whisper-$version.tar.gz" -C "$cache"
 
 export GIT_CEILING_DIRECTORIES="$cache"
 "$cmake_bin" -S "$source_dir" -B "$build_dir" \
+    "-DCMAKE_C_FLAGS=-ffile-prefix-map=\"$PWD\"=." \
+    "-DCMAKE_CXX_FLAGS=-ffile-prefix-map=\"$PWD\"=." \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 \
     -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_CCACHE=OFF \
     -DGGML_METAL=ON -DGGML_METAL_EMBED_LIBRARY=ON -DGGML_ACCELERATE=ON \

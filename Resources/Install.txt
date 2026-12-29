@@ -1,0 +1,22 @@
+RecRec for Mac
+https://recrec.rowansavage.com/
+
+Drag RecRec into Applications, eject the disk image, then open the app.
+Choose Try sample to explore the editor before recording.
+
+This preview build is ad hoc signed and has not been notarized by Apple.
+macOS may block opening it. If you cannot verify the source, do not open it.
+You can also build RecRec yourself from https://github.com/ro-savage/RecRec.
+
+Export, Google Drive uploads and Whisper transcription require FFmpeg.
+If you have Homebrew, run the following command in Terminal.
+
+    brew install ffmpeg
+
+Homebrew is available at https://brew.sh/.
+Apple Speech requires a supported language on macOS 26 or later.
+Google Drive is optional. The public download contains no Google credentials.
+See https://github.com/ro-savage/RecRec/blob/main/docs/google-drive.md for setup.
+
+RecRec saves projects under Movies/RecRec. Share an exported movie to keep
+the original tracks, unused takes and transcripts private.
