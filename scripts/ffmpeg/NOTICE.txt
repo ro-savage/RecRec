@@ -1,0 +1,12 @@
+RecRec uses FFmpeg as a separate command-line program.
+FFmpeg 9.1 (https://ffmpeg.org/) is distributed under the GNU General
+Public License version 2 or later in this configuration. This includes
+x264 r3222, x265 4.3, libvpx 1.17.0 and Opus 1.6.1. Their respective
+copyright, license and patent notices accompany this file.
+
+This software is based in part on the work of the Independent JPEG Group.
+RecRec made no changes to the FFmpeg JPEG files or other upstream sources.
+
+Download the matching RecRec-FFmpeg-source.tar.gz alongside the disk
+image on the GitHub release for your version of RecRec:
+https://github.com/ro-savage/RecRec/releases

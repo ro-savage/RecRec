@@ -5,7 +5,8 @@ cd "$(dirname "$0")/.."
 app="${1:-}"
 [[ "$app" == "$PWD"/.build/packaging.*/RecRec.app ]] || { echo "Use ./scripts/build.sh --dmg" >&2; exit 1; }
 contents="$app/Contents"
-if [[ -f "$contents/Resources/DriveClient.json" || ! -x "$contents/MacOS/recrec-cli" ]] ||
+if [[ -f "$contents/Resources/DriveClient.json" || ! -x "$contents/MacOS/recrec-cli" ||
+      ! -x "$contents/MacOS/ffmpeg" || ! -f "$contents/Resources/FFmpeg/NOTICE.txt" ]] ||
    [[ -n "$(find "$app" \( -name '*.json' ! -name project.json -o -name '*.bin' -o -name 'narration-*.m4a' -o -type l \) -print -quit)" ]]; then
     echo "Unexpected files in the public bundle." >&2
     exit 1
@@ -34,4 +35,5 @@ hdiutil create -quiet -volname "RecRec $version" -srcfolder "$volume" -fs HFS+ -
 hdiutil verify -quiet "$stage/$image"
 mv "$stage/$image" "dist/$image"
 (cd dist && shasum -a 256 "$image" > "$image.sha256")
+(cd dist && shasum -a 256 RecRec-FFmpeg-source.tar.gz > RecRec-FFmpeg-source.tar.gz.sha256)
 echo "Ready: $PWD/dist/$image"

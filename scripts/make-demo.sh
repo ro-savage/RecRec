@@ -12,12 +12,15 @@ if [[ -e "$target" ]]; then
     exit 1
 fi
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-command -v ffmpeg >/dev/null || { echo 'Install FFmpeg with brew install ffmpeg.' >&2; exit 1; }
+ffmpeg="${RECREC_DEMO_FFMPEG:-$PWD/dist/RecRec.app/Contents/MacOS/ffmpeg}"
+if [[ ! -x "$ffmpeg" ]]; then
+    ffmpeg="$(command -v ffmpeg)" || { echo 'Build RecRec first or install FFmpeg.' >&2; exit 1; }
+fi
 mkdir -p "$(dirname "$target")"
 work="$(mktemp -d "${TMPDIR:-/tmp}/recrec-demo.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 swiftc -parse-as-library -O -module-cache-path "${CLANG_MODULE_CACHE_PATH:-$work/cache}" \
     Sources/RecCore/Project.swift scripts/make-demo.swift -o "$work/generate"
-"$work/generate" "$work/Sample" "$(command -v ffmpeg)"
+"$work/generate" "$work/Sample" "$ffmpeg"
 mv "$work/Sample" "$target"
 echo "Created $target"

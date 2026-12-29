@@ -80,7 +80,7 @@ struct WhisperTranscript: Sendable {
 
     private static func recognizer(for locale: Locale) throws -> Self {
         guard let cli = Renderer.executable(named: "whisper-cli"), let ffmpeg = Renderer.executable(named: "ffmpeg") else {
-            throw RecError("Local transcription needs whisper-cli and FFmpeg. Run scripts/prepare-whisper.sh and rebuild RecRec, or install whisper-cpp and ffmpeg with Homebrew.")
+            throw RecError("The Whisper or FFmpeg helper is missing. Reinstall RecRec or rebuild the app.")
         }
         let language = locale.language.languageCode?.identifier ?? "auto"
         guard let model = Models.local.forLanguage(language), FileManager.default.isReadableFile(atPath: model.path) else {

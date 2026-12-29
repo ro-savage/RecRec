@@ -79,7 +79,24 @@ public final class Renderer: @unchecked Sendable {
         }
     }
 
+    // A command launched from Contents/MacOS may not have the same main
+    // bundle as the GUI. Resolve both helpers relative to the actual binary.
+    static func bundledTool(_ name: String, executable: URL?) -> URL? {
+        guard let mac = executable?.deletingLastPathComponent(),
+              mac.lastPathComponent == "MacOS",
+              mac.deletingLastPathComponent().lastPathComponent == "Contents",
+              mac.deletingLastPathComponent().deletingLastPathComponent().pathExtension == "app"
+        else { return nil }
+        return mac.appendingPathComponent(name)
+    }
+
     public static func executable(named name: String) -> URL? {
+        #if arch(arm64)
+        if (name == "ffmpeg" || name == "whisper-cli"),
+           let helper = bundledTool(name, executable: Bundle.main.executableURL) {
+            return FileManager.default.isExecutableFile(atPath: helper.path) ? helper : nil
+        }
+        #endif
         let path = ProcessInfo.processInfo.environment["PATH"] ?? ""
         let dirs = ["/opt/homebrew/bin", "/usr/local/bin"] + path.split(separator: ":").map(String.init)
         let programs = [Bundle.main.url(forAuxiliaryExecutable: name)].compactMap { $0 }
@@ -98,7 +115,7 @@ public final class Renderer: @unchecked Sendable {
         let ext = output.pathExtension.lowercased()
         let codecs = try options.codecArguments(for: ext)
         guard let ffmpeg = Self.executable(named: "ffmpeg") else {
-            throw RecError("FFmpeg is required for export. Install it with brew install ffmpeg.")
+            throw RecError("FFmpeg is missing. Reinstall RecRec or install FFmpeg for a standalone development build.")
         }
         let files = FileManager.default
         let replacing = files.fileExists(atPath: output.path)

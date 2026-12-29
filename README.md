@@ -14,7 +14,7 @@ Your screen, webcam, microphone and system audio are saved separately. If your w
 
 1. Download the [disk image](https://github.com/ro-savage/RecRec/releases/latest/download/RecRec-arm64.dmg) for **Apple silicon** (M-series Macs) running **macOS 15 or later**. [Release notes and SHA-256 checksum](https://github.com/ro-savage/RecRec/releases/latest) are available on GitHub.
 2. Open the DMG, drag **RecRec** into **Applications**, then eject the disk image. The sample project and command-line editor are inside the app.
-3. For video export, Google Drive uploads and Whisper transcription, install [Homebrew](https://brew.sh/) and run `brew install ffmpeg` in Terminal. You can record and edit without FFmpeg.
+3. Open RecRec and choose **Try sample** or start a recording. **FFmpeg is included** for export, Google Drive uploads and Whisper transcription. No Homebrew or Terminal setup is needed for the download.
 
 **This is an early preview.** The app is ad hoc signed and hasn’t been notarized by Apple. macOS may block it. Read [Apple’s guidance on downloaded apps](https://support.apple.com/en-us/102445) before deciding whether to open it. You can also build it from source.
 
@@ -25,12 +25,12 @@ Use Xcode with Swift 6.3 or newer, the macOS 26 SDK or newer and [Homebrew](http
 ```sh
 git clone https://github.com/ro-savage/RecRec.git
 cd RecRec
-brew install ffmpeg
+brew install cmake pkgconf ffmpeg
 ./scripts/build.sh
 open dist/RecRec.app
 ```
 
-The first build downloads dependencies and builds the speech runtimes. Speech models are optional downloads. Keep the generated `Sample` folder beside `RecRec.app` for the demo. You’ll also find a command-line editor in `dist/recrec-cli`.
+The first build downloads dependencies and compiles the speech runtimes. On Apple silicon it also builds a standalone copy of FFmpeg from pinned sources. This takes several minutes and is cached for subsequent builds. The Homebrew FFmpeg package supplies tools for development and tests. Speech models are optional downloads. Keep the generated `Sample` folder beside `RecRec.app` for the demo. You’ll also find a command-line editor in `dist/recrec-cli`.
 
 ## Make your first recording
 
@@ -49,7 +49,7 @@ RecRec transcribes saved audio after you stop recording. Choose a language and m
 | --- | --- |
 | Apple Speech (default) | A supported language and Mac running macOS 26 or later |
 | Parakeet Unified | English, Apple silicon, macOS 26 or later, optional 614 MB download |
-| Whisper Base | macOS 15 or later and FFmpeg, optional English or multilingual download of about 148 MB each |
+| Whisper Base | macOS 15 or later, optional English or multilingual download of about 148 MB each |
 
 ## Share a link with Google Drive
 
@@ -80,3 +80,5 @@ Run `swift test` before submitting a change. See [development notes](CONTRIBUTIN
 ## License
 
 RecRec’s source code is available under the [MIT License](LICENSE). Third-party runtimes, dependencies and downloadable models retain their own licenses, including the [NVIDIA Open Model License](Resources/Parakeet/LICENSE.txt) for Parakeet.
+
+RecRec runs [FFmpeg](https://ffmpeg.org/) as a separate executable. The bundled build uses the [GNU GPL version 2 or later](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html). Download its [matching source, codecs and build scripts](https://github.com/ro-savage/RecRec/releases/latest/download/RecRec-FFmpeg-source.tar.gz) or choose the corresponding archive on the [release page for your version](https://github.com/ro-savage/RecRec/releases). See [FFmpeg notices](scripts/ffmpeg/NOTICE.txt).

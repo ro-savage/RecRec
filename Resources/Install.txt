@@ -8,12 +8,12 @@ This preview build is ad hoc signed and has not been notarized by Apple.
 macOS may block opening it. If you cannot verify the source, do not open it.
 You can also build RecRec yourself from https://github.com/ro-savage/RecRec.
 
-Export, Google Drive uploads and Whisper transcription require FFmpeg.
-If you have Homebrew, run the following command in Terminal.
+FFmpeg is included for export, Drive uploads and Whisper transcription.
+This separate executable uses the GNU General Public License version 2
+or later. See Contents/Resources/FFmpeg inside RecRec.app for notices.
+Download RecRec-FFmpeg-source.tar.gz for your version from
+https://github.com/ro-savage/RecRec/releases
 
-    brew install ffmpeg
-
-Homebrew is available at https://brew.sh/.
 Apple Speech requires a supported language on macOS 26 or later.
 Google Drive is optional. The public download contains no Google credentials.
 See https://github.com/ro-savage/RecRec/blob/main/docs/google-drive.md for setup.

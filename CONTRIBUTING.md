@@ -4,7 +4,9 @@ Use [GitHub Issues](https://github.com/ro-savage/RecRec/issues) to describe a bu
 
 ## Build
 
-Follow [Build from source](README.md#build-from-source). Use Xcode with Swift 6.3 or later and the macOS 26 SDK or later. The main Swift package uses Swift 5 language mode with a macOS 15 deployment target. FFmpeg and ffprobe should include support for libx264, libx265, libvpx-vp9 and libopus. RecRec looks beside its executable, in the standard Homebrew bin directories and on PATH.
+Follow [Build from source](README.md#build-from-source). Use Xcode with Swift 6.3 or later and the macOS 26 SDK or later. The main Swift package uses Swift 5 language mode with a macOS 15 deployment target. Development tests and the standalone CLI use FFmpeg and ffprobe from Homebrew or PATH. Intel source builds also require an external FFmpeg installation.
+
+Apple silicon app builds compile a separate FFmpeg executable with static x264, x265, libvpx and Opus libraries. See [the helper build](scripts/ffmpeg/README.txt). To bound compilation load, set `RECREC_BUILD_JOBS`. The installer verifies upstream source checksums, disables network support in FFmpeg and rejects non-system libraries. The app and its embedded CLI resolve FFmpeg inside the app. Only the test tools need ffprobe.
 
 The first package build compiles [whisper.cpp](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6) with CMake. It uses a verified download under `.build` if CMake is missing. On Apple silicon a separate macOS 26+ helper uses [AnySpeechRecognizer](https://github.com/mattt/AnySpeechRecognizer/tree/0.5.1). Its dependencies are pinned in `Tools/Parakeet/Package.resolved`. Model downloads are optional in the app.
 
@@ -12,7 +14,7 @@ The packaging script writes to `dist/`. Use `RECREC_SIGN_IDENTITY` to select an 
 
 ## Make a disk image
 
-Run `./scripts/build.sh --dmg` from a clean checkout on the target Mac architecture. The script builds a fresh app with the CLI and a newly generated instrumental demo, then writes a read-only disk image and SHA-256 file under `dist/`. It refuses a configured Google client. Check the mounted contents and signature before publishing only the DMG and checksum. Keep the rest of `dist/` private.
+Run `./scripts/build.sh --dmg` from a clean checkout on Apple silicon. It refuses a configured Google client. The script tests all three exports and Whisper audio conversion with the bundled tools, then writes a read-only disk image under `dist/`. Check the mounted contents and signature. Publish the DMG, `RecRec-FFmpeg-source.tar.gz` and both matching SHA-256 files together on the same release. Keep the rest of `dist/` private.
 
 ## Test
 
