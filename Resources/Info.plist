@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.recrec.studio</string>
+    <key>CFBundleName</key><string>RecRec</string>
+    <key>CFBundleDisplayName</key><string>RecRec</string>
+    <key>CFBundleExecutable</key><string>RecRec</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleIconFile</key><string>RecRec</string>
+    <key>CFBundleVersion</key><string>8</string>
+    <key>CFBundleShortVersionString</key><string>0.1.7</string>
+    <key>LSMinimumSystemVersion</key><string>15.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSCameraUseContinuityCameraDeviceType</key><true/>
+    <key>NSScreenCaptureUsageDescription</key><string>Record the screen or window you choose and save the take in your local project.</string>
+    <key>NSCameraUsageDescription</key><string>Preview your camera during the countdown, then record it as an editable video layer.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Record narration with your screen or as a new voiceover.</string>
+    <key>NSAudioCaptureUsageDescription</key><string>Record system audio as a separate track in your local project.</string>
+</dict>
+</plist>

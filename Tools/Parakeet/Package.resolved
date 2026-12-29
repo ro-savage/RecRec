@@ -1,0 +1,60 @@
+{
+  "originHash" : "24b45cfc02a67a1a6d048cb5110afe364e8498072aac9e9244269d42efefb7af",
+  "pins" : [
+    {
+      "identity" : "anyspeechrecognizer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mattt/AnySpeechRecognizer",
+      "state" : {
+        "revision" : "977ddfb3fef53f6d1ec7268c440a3931d4bf8e9f",
+        "version" : "0.5.1"
+      }
+    },
+    {
+      "identity" : "eventsource",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mattt/EventSource.git",
+      "state" : {
+        "revision" : "c3c9534a38895f13a6fd929ea18619c97f889631",
+        "version" : "1.6.1"
+      }
+    },
+    {
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser",
+      "state" : {
+        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version" : "1.8.2"
+      }
+    },
+    {
+      "identity" : "swift-asn1",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-asn1.git",
+      "state" : {
+        "revision" : "298eca20ac3bff311aea140d21ee221f1cc04460",
+        "version" : "1.8.1"
+      }
+    },
+    {
+      "identity" : "swift-crypto",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-crypto.git",
+      "state" : {
+        "revision" : "df01f95c89b1e93435419ed15ffd51c9d98293db",
+        "version" : "5.4.0"
+      }
+    },
+    {
+      "identity" : "swift-huggingface",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/huggingface/swift-huggingface",
+      "state" : {
+        "revision" : "8a7e49cd3b2f2b2396155a9109f20ced07dca741",
+        "version" : "1.0.3"
+      }
+    }
+  ],
+  "version" : 3
+}

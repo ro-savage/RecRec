@@ -1,0 +1,22 @@
+# Working on RecRec
+
+RecRec is a local macOS 15+ screen recorder and non-destructive video editor. Read README.md for the user workflow and WORKLOG.md for implementation status. Preserve unrelated changes and keep significant decisions, tests, and limitations in WORKLOG.md.
+
+## Code
+- Build with Swift Package Manager using Xcode. Run `swift test` and `./scripts/build.sh`. FFmpeg and ffprobe should be on PATH or in the Homebrew bin directory.
+- Sources/RecCore owns the project format, validation, subtitle timing and rendering. Keep the CLI and app on this one implementation. Maintain backward compatibility or provide a migration for schema changes.
+- Sources/RecRec owns the SwiftUI application. Keep recording consent explicit and device access on demand. Never start a real recording as part of a test. Use synthetic media for automation.
+- Sources/recrec-cli provides commands for local agents and scripts. Pass arguments directly to processes, never interpolate user input into a shell.
+- Keep the project a plain folder. Store relative references to unmodified source tracks. Never delete a take's files when removing it from an edit. Never upload personal recordings, logs or transcripts in tests. Only an explicit user Upload in the editor can send a rendered movie to Google Drive.
+
+## Editing a recording
+Follow README.md for the project.json schema. Pause playback and close the project or coordinate with its owner before editing. Back up project.json, leave original media intact, validate, and render to a fresh file. Edit times in seconds relative to the original take. The app can reload edits from disk. No cloud key is needed.
+
+## Handoff
+- The camera defaults to on. Source selection opens its preview before the 10-second timer. Inject a device-free RecordingCapture or set studio.camera to false before invoking beginCountdown in tests. Never pass camera frames to a file writer during preview. The app never transcribes as samples arrive. Test Apple SpeechAnalyzer on installed locales only. Avoid the legacy SFSpeechRecognizer path, which may require Siri. Only install a language after an explicit user action. The Apple-only path works without Whisper weights.
+- `swift test` runs 75 XCTest cases across two test targets, with some integration checks skipped when dependencies are absent. The separate Tools/Parakeet package adds 3 tests (see README). XCTest reports the totals separately. The Swift Testing runner may report zero additional tests.
+- Sources/RecRec/Drive owns the optional, user-initiated publishing path. Keep OAuth limited to drive.file, the browser callback on loopback and credentials in Keychain. Keep RECREC_GOOGLE_CLIENT_FILE outside the checkout. Never log codes, tokens, resumable session URLs or client secrets. Run scripts/check-public.sh before publishing. Do not commit client JSON or save credentials in a project. Grant viewer-by-link access only to the new MP4. Never change the folder. Use simulated requests, the loopback tests and a synthetic FFmpeg movie for verification. No real Google sign-in, upload or permissions change is needed for tests.
+- Keep source selection scoped to the system picker and pass its original filter to SCStream. Avoid broad screen enumeration or an automatic screenshot when choosing a source. The build runs scripts/check-picker.sh against the staged binary. For stable signing across rebuilds, set RECREC_SIGN_IDENTITY to an existing signing identity.
+- Run `./scripts/build.sh` for a locally signed release with CLI, speech runtimes and demo. Never bundle or auto-fetch speech weights. Only an explicit model download in the app should contact a model host. Keep the Parakeet runtime at Tools/Parakeet separate from the macOS 15 main target. Rebuilding may require fresh macOS recording permissions. Keep dist/Sample beside RecRec.app. The built app copies its sample into Movies on first use.
+- See Resources/EDITING.md for the v1 manifest contract. This guide is packaged in new app projects and copied by the distributed CLI. Camera positions are keyed to source seconds. Preserve the preceding position when trimming. Keep the capture, preview and render coordinate conventions in sync.
+- For a permission-free smoke check use the app's sample or run `dist/recrec-cli validate dist/Sample` and render it to a fresh temporary path. Never record the user's desktop or device inputs to make a test fixture.

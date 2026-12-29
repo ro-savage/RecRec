@@ -1,0 +1,17 @@
+Parakeet Unified EN 0.6B for Core ML
+
+Licensed by NVIDIA Corporation under the NVIDIA Open Model License.
+
+This repository contains a Derivative Model of Parakeet Unified EN 0.6B by NVIDIA
+(https://huggingface.co/nvidia/parakeet-unified-en-0.6b, revision fe53cd885760c96b6a5f51a0bfd362cb4584a98b).
+Use, reproduction, and distribution are governed by the NVIDIA Open Model License Agreement
+in the LICENSE file (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/, version released October 24, 2025).
+Use must be consistent with NVIDIA's Trustworthy AI terms (https://www.nvidia.com/en-us/agreements/trustworthy-ai/terms/).
+
+Modifications: The NeMo checkpoint (revision fe53cd885760c96b6a5f51a0bfd362cb4584a98b) was converted to Core ML and split into encoder, prediction network, and joint decision components. The encoders, for 15-second and 8-second windows, use full attention and have int8 weights (linear symmetric quantization, one scale per output channel); the other components have float16 weights, and all components compute in float16. The joint decision outputs the most likely token, its probability, the 64 highest token logits, and a duration that is always 0. The weights were not trained, fine-tuned, or pruned.
+
+The conversion was made with AnySpeechRecognizer's conversion tool
+(https://github.com/mattt/AnySpeechRecognizer, Tools/ParakeetConversion),
+which is licensed under the Apache License, Version 2.0.
+If you distribute these files, give recipients a copy of the LICENSE file
+and include this NOTICE file.
