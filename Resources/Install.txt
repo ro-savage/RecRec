@@ -1,5 +1,6 @@
 RecRec for Mac
-https://recrec.remote-tools.com/
+https://recrec.ro-tools.com/
+Support: ro@ro-tools.com
 
 Drag RecRec into Applications, eject the disk image, then open the app.
 Choose Try sample to explore the editor before recording.

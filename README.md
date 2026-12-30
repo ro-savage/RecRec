@@ -1,6 +1,6 @@
 # RecRec
 
-**[Download RecRec for Mac (.dmg)](https://github.com/ro-savage/RecRec/releases/latest/download/RecRec-arm64.dmg)** · [Website](https://recrec.remote-tools.com/) · [User guide](docs/guide.md) · [Report a bug](https://github.com/ro-savage/RecRec/issues)
+**[Download RecRec for Mac (.dmg)](https://github.com/ro-savage/RecRec/releases/latest/download/RecRec-arm64.dmg)** · [Website](https://recrec.ro-tools.com/) · [User guide](docs/guide.md) · [Report a bug](https://github.com/ro-savage/RecRec/issues)
 
 RecRec is a free, open-source screen recorder and video editor for macOS. Record a demo, stitch together a few takes, fix a line of narration and share the result. Recording, editing, transcription and export run on your Mac without an account or subscription.
 
@@ -73,7 +73,7 @@ The installed CLI lives at `/Applications/RecRec.app/Contents/MacOS/recrec-cli`.
 
 ## Contribute
 
-Bug reports and pull requests are welcome. Include your macOS version, Mac model and steps to reproduce. Use the sample project when possible. Leave out personal recordings, transcripts and credentials.
+For support or privacy questions, email [ro@ro-tools.com](mailto:ro@ro-tools.com). Bug reports and pull requests are welcome. Include your macOS version, Mac model and steps to reproduce. Use the sample project when possible. Leave out personal recordings, transcripts and credentials.
 
 Run `swift test` before submitting a change. See [development notes](CONTRIBUTING.md) for the helper tests, build dependencies and security checks.
 

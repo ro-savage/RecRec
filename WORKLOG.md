@@ -81,3 +81,6 @@ The code and synthetic writer tests are in place. Actual desktop, system sound, 
 - The app and its embedded CLI use a signed, standalone FFmpeg 9.1 helper for the renderer, Drive uploads and Whisper audio conversion. It targets macOS 15, uses only system dynamic libraries and has network support disabled. The project and CLI formats are unchanged.
 - Added a verified source build of FFmpeg, x264, x265, libvpx and Opus. The build produces a corresponding source archive from the five upstream tarballs and all build instructions. Publish it alongside the DMG and both checksums. License notices ship in Contents/Resources/FFmpeg.
 - All 77 main tests passed. Verified the copied, renamed app from a read-only mounted DMG, its signatures, privacy checks and sample. With /opt/homebrew, /usr/local and outbound network blocked, the packaged CLI rendered MP4/H.264/AAC, MOV/HEVC/AAC and WebM/VP9/Opus and the helper produced 16 kHz mono PCM for Whisper. The sample had 16 seconds of audio and video. No recordings or credentials were published.
+
+## 0.1.9 — Website and contact update
+- Changed the website to https://recrec.ro-tools.com/ and the support and privacy address to ro@ro-tools.com in the README and installer. All 77 tests passed and all three export formats and Whisper audio conversion passed the packaging checks.
